@@ -67,7 +67,7 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 | `fab/ORDERING.md` | JLCPCB options, parts, placement fixes and cost of the first prototype order |
 | `docs/Arcuvo_template_1-1_2S-3S-4S.pdf` | 1:1 A4 template (top view and as-installed mirror view) |
 | `docs/*.png` | routing overview, zig-zag seam, bottom silkscreen render |
-| `tools/` | stretch, rebrand, geometry checks, template, Gerber viewer, EasyEDA Pro CLI pipeline |
+| `tools/` | stretch, rebrand, Y1 part swap, geometry checks, template, Gerber viewer, EasyEDA Pro CLI pipeline |
 
 ## Building
 
@@ -84,7 +84,8 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 
 ```sh
 python3 tools/stretch_bridge.py ../hardware/Open-NVHS-Bridge-2S2W_Rev2A.epro2 stretched-4S.epro2 2   # 1 = 3S, 2 = 4S
-python3 tools/rebrand.py stretched-4S.epro2 Arcuvo-4S_RevA.epro2 4S
+python3 tools/rebrand.py stretched-4S.epro2 rebranded-4S.epro2 4S
+python3 tools/swap_y1.py rebranded-4S.epro2 Arcuvo-4S_RevA.epro2          # Y1 -> SiT9121 (C832635)
 python3 tools/check_bridge.py ../hardware/Open-NVHS-Bridge-2S2W_Rev2A.epro2 Arcuvo-4S_RevA.epro2      # needs shapely
 # with EasyEDA Pro desktop running (offline mode), any session id for the import call:
 tools/eda_pipeline.sh <session> $PWD/Arcuvo-4S_RevA.epro2 $PWD/projects $PWD/fab_4S Arcuvo-4S_RevA

@@ -44,7 +44,9 @@ PCB remark (200 characters max):
 
 Y1 replaces the original Epson SG3225VEN 156.250000M-CJGA3 (C1988840), which was out of stock.
 The pinout is identical (1 OE, 2 NC, 3 GND, 4 OUT+, 5 OUT−, 6 VDD; OE active high or open),
-so the footprint is unchanged. The EasyEDA project and `BOM_*.xlsx` still name the Epson part.
+so the footprint is unchanged. The EasyEDA projects, `BOM_*.xlsx`, `PickAndPlace_*.csv` and
+`JLC_BOM_*` now name the SiTime part (`tools/swap_y1.py`; DRC still 0 violations, Gerbers and
+drill files geometrically identical, placement unchanged).
 
 ### Placement check — rotate U1 and Y1 by 180°
 
