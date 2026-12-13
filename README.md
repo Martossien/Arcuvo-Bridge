@@ -1,3 +1,23 @@
+# Arcuvo Bridge — 3-slot and 4-slot derivative of Open NVHS Bridge
+
+**This repository is a fork.** It adds **Arcuvo 3S / 4S**: the Open NVHS Bridge Rev 2A layout
+stretched to 60.96 mm and 81.28 mm connector pitch for GA102 cards (RTX 3090, RTX A5000/A6000).
+Everything new is in [`arcuvo/`](arcuvo) — read [`arcuvo/README.md`](arcuvo/README.md).
+
+| | Original (below) | Arcuvo 3S | Arcuvo 4S |
+|---|---|---|---|
+| Connector pitch | 40.64 mm | 60.96 mm | 81.28 mm |
+| Board | 49.33 × 48.09 mm | 49.33 × 68.41 mm | 49.33 × 88.73 mm |
+| Bottom silkscreen | artwork + branding | text only | text only |
+| Status | simulated, sold assembled | **not fabricated, not tested** | **not fabricated, not tested** |
+
+Routing, stackup, footprints, clock circuit and BOM are unchanged; each pair gains the same
+length (+20.62 / +41.25 mm). EasyEDA Pro DRC passes with 0 violations, like the original.
+
+Not affiliated with NVIDIA or XROSSLINK LABS. The original project README follows, unchanged.
+
+---
+
 # Open NVHS Bridge
 
 A 2-slot NVLink 3.0 bridge for the NVIDIA A100 PCIe, with every design file published.
