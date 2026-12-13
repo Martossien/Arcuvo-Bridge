@@ -1,0 +1,72 @@
+# Ordering Arcuvo at JLCPCB — notes from the first prototype order (Dec 2026)
+
+First order placed on 2026-12-13 for **Arcuvo 4S Rev A**: 5 PCBs, 3 assembled (bottom side only).
+The NVLink receptacles (GPU0, GPU1, top side) are not assembled; they are fitted by hand.
+
+## PCB options used
+
+| Option | Value | Note |
+|---|---|---|
+| Base material / layers | FR-4, 6 layers | |
+| Size / qty | 49.33 × 88.73 mm, 5 pcs | |
+| Thickness | 1.2 mm | JLC warns the real thickness of this stackup is 1.138 mm ±10 %. Accept it: the 85 Ω pairs are solved for this stackup |
+| Specify stackup | Yes, **JLC06121H-3313** | |
+| Impedance control | ±10 % | +$33. JLC says its engineers may adjust trace widths, hence the remark below |
+| Via covering | Epoxy Filled & Capped | free on 6+ layers |
+| Min via hole / diameter | **0.2 mm / (0.3/0.35 mm)** | smallest drill in the design is 0.20 mm. This choice forces 4-wire Kelvin test (+$17) and FR4 TG155 (+$3.5) |
+| Surface finish | OSP | |
+| Color | Green | |
+| Confirm production file | Yes | auto-selected with impedance control |
+| Mark on PCB | Remove mark | |
+
+PCB remark (200 characters max):
+
+> Do not add inner NFPs on signal vias. Keep 0.35mm via pads, L2 pad cutouts and L2-L5 oval antipads. 85ohm diff pairs on L1/L6 already sized for JLC06121H-3313: do not change trace widths.
+
+## Assembly options used
+
+| Option | Value | Note |
+|---|---|---|
+| PCBA type | **Standard** | Economic is not offered on 6-layer boards, and U1 (SY75602) is "Standard only" |
+| Assembly side | **Bottom side** only | when asked, choose "Assemble Bottom side only" (the top side holds GPU0/GPU1) |
+| PCBA qty | 3 of 5 | |
+| Edge rails | added by JLC | |
+| Confirm parts placement | Yes, "Do not confirm automatically" | nothing goes to production before you approve the DFM placement |
+| Board cleaning | Solvent-based | flux removal recommended in `../../fab/FABRICATION.md` |
+
+### Parts
+
+| Ref | Part | LCSC |
+|---|---|---|
+| Y1 | **SiTime SiT9121AI-2B1-33E156.250000** (156.25 MHz LVDS, 3.3 V, ±20 ppm, 3225-6P) | C832635 |
+| U1 | Microchip SY75602ATWL-TR | C3613417 |
+| others | unchanged, see `JLC_BOM_*_noGPU.csv` | |
+
+Y1 replaces the original Epson SG3225VEN 156.250000M-CJGA3 (C1988840), which was out of stock.
+The pinout is identical (1 OE, 2 NC, 3 GND, 4 OUT+, 5 OUT−, 6 VDD; OE active high or open),
+so the footprint is unchanged. The EasyEDA project and `BOM_*.xlsx` still name the Epson part.
+
+### Placement check — rotate U1 and Y1 by 180°
+
+In JLC's component placement viewer (data sent from EasyEDA Pro), **U1 and Y1 both appeared
+rotated by 180°**: the part's pin-1 marker sat opposite the pin-1 dot of the silkscreen.
+Both were rotated 180° in the viewer before ordering. The LED (PWR_GD) was correct
+(anode toward R6). Check this again on every order, and again on JLC's DFM placement image.
+
+### Stencil
+
+JLC does not combine an SMT stencil with PCBA in one quote (enabling one disables the other).
+For hand-fitting the receptacles, order a top-side stencil separately: SMT Stencil, same Gerber
+zip, "Top only", no framework.
+
+## Cost of the first order
+
+| Item | USD |
+|---|---|
+| PCB, 5 pcs, options above | 103.89 |
+| Standard PCBA, 3 pcs (setup 25.75, stencil 8.27, parts 20.39, feeders 13.95, other 2.27) | 70.63 |
+| DHL shipping to France | 22.58 |
+| Coupon | −10.00 |
+| **Paid, VAT included** | **≈ 197** |
+
+Lead time quoted: 7–8 days PCB + 3–4 days assembly (+1 day for cleaning).

@@ -9,7 +9,7 @@ Everything new is in [`arcuvo/`](arcuvo) — read [`arcuvo/README.md`](arcuvo/RE
 | Connector pitch | 40.64 mm | 60.96 mm | 81.28 mm |
 | Board | 49.33 × 48.09 mm | 49.33 × 68.41 mm | 49.33 × 88.73 mm |
 | Bottom silkscreen | artwork + branding | text only | text only |
-| Status | simulated, sold assembled | **not fabricated, not tested** | **not fabricated, not tested** |
+| Status | simulated, sold assembled | **not fabricated, not tested** | **prototype ordered (Dec 2026), not tested** |
 
 Routing, stackup, footprints, clock circuit and BOM are unchanged; each pair gains the same
 length (+20.62 / +41.25 mm). EasyEDA Pro DRC passes with 0 violations, like the original.

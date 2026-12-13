@@ -4,8 +4,8 @@ Arcuvo is a 3-slot and 4-slot derivative of **Open NVHS Bridge Rev 2A** by XROSS
 (2-slot, A100 PCIe). It exists because 3- and 4-slot bridges for GA102 cards (RTX 3090,
 RTX A5000/A6000) are expensive and no longer made, while many multi-GPU rigs need that spacing.
 
-> **Status: not fabricated, not tested.** Everything below is design-file verification only.
-> Build it at your own risk (CERN-OHL-S-2.0 §6).
+> **Status: first prototype ordered (Dec 2026, 4S: 5 PCBs, 3 assembled), not yet tested.**
+> Everything below is design-file verification only. Build it at your own risk (CERN-OHL-S-2.0 §6).
 
 ## Differences from the original
 
@@ -18,7 +18,9 @@ RTX A5000/A6000) are expensive and no longer made, while many multi-GPU rigs nee
 | Target | A100 @ 50 Gb/s (simulated) | GA102 @ 28.125 Gb/s (not simulated) | GA102 @ 28.125 Gb/s (not simulated) |
 
 Unchanged: stackup (6 layers, 1.2 mm, JLC06121H-3313), 85 Ω pairs (w 0.1782 mm / s 0.200 mm),
-TX on L1 / RX on L6, via-in-pad breakouts, connector footprints, clock circuit, BOM.
+TX on L1 / RX on L6, via-in-pad breakouts, connector footprints, clock circuit. BOM unchanged except
+Y1: the out-of-stock Epson SG3225VEN is replaced in the JLC BOM by the pin-compatible
+SiTime SiT9121AI-2B1-33E156.250000 (LCSC C832635), see `fab/ORDERING.md`.
 
 ## How the board was stretched
 
@@ -62,6 +64,7 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 | `hardware/Arcuvo-3S_RevA.epro2`, `hardware/Arcuvo-4S_RevA.epro2` | EasyEDA Pro projects |
 | `fab/3S/`, `fab/4S/` | Gerbers, BOM, pick-and-place, STEP (exported by EasyEDA Pro 4.1.128) |
 | `fab/*/JLC_*_noGPU.csv` | JLC assembly BOM/CPL without the two NVLink receptacles |
+| `fab/ORDERING.md` | JLCPCB options, parts, placement fixes and cost of the first prototype order |
 | `docs/Arcuvo_template_1-1_2S-3S-4S.pdf` | 1:1 A4 template (top view and as-installed mirror view) |
 | `docs/*.png` | routing overview, zig-zag seam, bottom silkscreen render |
 | `tools/` | stretch, rebrand, geometry checks, template, Gerber viewer, EasyEDA Pro CLI pipeline |
@@ -70,6 +73,9 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 
 1. Read `../fab/FABRICATION.md` — the stackup, VIPPO vias, OSP finish and CAM checks apply unchanged.
 2. Order the PCB with assembly of the standard parts using `JLC_BOM_*_noGPU.csv` / `JLC_CPL_*_noGPU.csv`.
+   Follow `fab/ORDERING.md`: Standard PCBA, bottom side only, and **rotate U1 and Y1 by 180° in
+   JLC's placement viewer** if their pin-1 markers are opposite the silkscreen dots (they were on
+   the first order). About $197 for 5 PCBs with 3 assembled, shipped to France, VAT included.
 3. Fit the two receptacles yourself. They are not sold separately; the prototype plan uses
    receptacles recovered from NVIDIA 1-slot bridges (124 contacts, 0.60 mm pitch, 34 + 28 split).
 4. Dry-fit on the cards before powering. Test with `nvidia-smi nvlink -s` / `-e` and a P2P bandwidth test.
@@ -102,4 +108,6 @@ Arcuvo est une version 3 slots et 4 slots du pont Open NVHS Bridge (2 slots, A10
 script pour les cartes GA102 (RTX 3090, A5000, A6000). Routage, empilement et composants sont
 identiques ; seules la longueur des pistes (+20,6 mm ou +41,3 mm, sans écart dans les paires)
 et la sérigraphie changent. Le DRC d'EasyEDA Pro passe sans aucune erreur, comme l'original.
-**Carte ni fabriquée ni testée** : à vos risques.
+Premier prototype 4S commandé chez JLCPCB en décembre 2026 (5 PCB, 3 assemblés, environ 197 $
+livrés TTC) : options, remplacement de l'oscillateur Y1 et corrections de placement dans
+`fab/ORDERING.md`. **Pas encore testé** : à vos risques.
