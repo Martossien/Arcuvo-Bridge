@@ -1,0 +1,16 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C2,17.179mm,-20.553mm,Bottom,90
+C3,18.545mm,-20.553mm,Bottom,90
+C1,12.1mm,-19.5mm,Bottom,270
+C4,19.8mm,-22.2mm,Bottom,270
+R3,17.863mm,-22.22mm,Bottom,180
+R1,16.756mm,-18.941mm,Bottom,180
+R2,18.956mm,-18.941mm,Bottom,0
+R5,18.956mm,-17.741mm,Bottom,180
+R4,16.756mm,-17.741mm,Bottom,0
+U1,13.7mm,-18.4mm,Bottom,0
+Y1,18.517mm,-24.853mm,Bottom,180
+C6,21.4mm,-22.8mm,Bottom,180
+C5,21.317mm,-24.553mm,Bottom,90
+PWR_GD,18.35mm,0mm,Bottom,90
+R6,16.063mm,0.858mm,Bottom,0

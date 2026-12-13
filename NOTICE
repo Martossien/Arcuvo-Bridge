@@ -36,3 +36,13 @@ of any kind; see sections 6.1 and 6.2 of LICENSE.
 
 Not affiliated with or endorsed by NVIDIA Corporation. NVIDIA, NVLink, A100
 and GeForce RTX are trademarks of NVIDIA Corporation.
+
+Modifications (Arcuvo)
+----------------------
+Modified Covered Source: Arcuvo 3S / 4S Rev A, by Martossien, 2026-12.
+Source Location of the modified Covered Source: https://github.com/Martossien/Arcuvo-Bridge
+Changes: connector pitch stretched from 40.64 mm to 60.96 mm (3S) and 81.28 mm (4S) by
+extending the lane zig-zags, stitching vias, planes and outline; bottom-silkscreen artwork and
+original branding removed; product marking and both Source Locations added on the silkscreen.
+All new files are under arcuvo/. Original files are kept unmodified apart from README.md
+(an introduction section prepended) and this NOTICE.
