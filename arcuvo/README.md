@@ -64,10 +64,11 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 | `hardware/Arcuvo-3S_RevA.epro2`, `hardware/Arcuvo-4S_RevA.epro2` | EasyEDA Pro projects |
 | `fab/3S/`, `fab/4S/` | Gerbers, BOM, pick-and-place, STEP (exported by EasyEDA Pro 4.1.128) |
 | `fab/*/JLC_*_noGPU.csv` | JLC assembly BOM/CPL without the two NVLink receptacles |
+| `fab/*/Arcuvo-*_impedance.xlsx`, `*_impedance_position.jpg` | JLC impedance-control template, filled, and the picture of the controlled pairs |
 | `fab/ORDERING.md` | JLCPCB options, parts, placement fixes and cost of the first prototype order |
 | `docs/Arcuvo_template_1-1_2S-3S-4S.pdf` | 1:1 A4 template (top view and as-installed mirror view) |
 | `docs/*.png` | routing overview, zig-zag seam, bottom silkscreen render |
-| `tools/` | stretch, rebrand, Y1 part swap, geometry checks, template, Gerber viewer, EasyEDA Pro CLI pipeline |
+| `tools/` | stretch, rebrand, Y1 part swap, impedance files, geometry checks, template, Gerber viewer, EasyEDA Pro CLI pipeline |
 
 ## Building
 
@@ -75,7 +76,8 @@ a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 2. Order the PCB with assembly of the standard parts using `JLC_BOM_*_noGPU.csv` / `JLC_CPL_*_noGPU.csv`.
    Follow `fab/ORDERING.md`: Standard PCBA, bottom side only, and **rotate U1 and Y1 by 180° in
    JLC's placement viewer** if their pin-1 markers are opposite the silkscreen dots (they were on
-   the first order). About $197 for 5 PCBs with 3 assembled, shipped to France, VAT included.
+   the first order). Attach `Arcuvo-*_impedance.xlsx` and `*_impedance_position.jpg` when you
+   select impedance control: JLC asks for them before production. About $197 for 5 PCBs with 3 assembled, shipped to France, VAT included.
 3. Fit the two receptacles yourself. They are not sold separately; the prototype plan uses
    receptacles recovered from NVIDIA 1-slot bridges (124 contacts, 0.60 mm pitch, 34 + 28 split).
 4. Dry-fit on the cards before powering. Test with `nvidia-smi nvlink -s` / `-e` and a P2P bandwidth test.
@@ -87,6 +89,7 @@ python3 tools/stretch_bridge.py ../hardware/Open-NVHS-Bridge-2S2W_Rev2A.epro2 st
 python3 tools/rebrand.py stretched-4S.epro2 rebranded-4S.epro2 4S
 python3 tools/swap_y1.py rebranded-4S.epro2 Arcuvo-4S_RevA.epro2          # Y1 -> SiT9121 (C832635)
 python3 tools/check_bridge.py ../hardware/Open-NVHS-Bridge-2S2W_Rev2A.epro2 Arcuvo-4S_RevA.epro2      # needs shapely
+python3 tools/impedance_files.py Arcuvo-4S_RevA.epro2 Required_impedance_control.xlsx Arcuvo-4S_impedance   # JLC template, needs Pillow
 # with EasyEDA Pro desktop running (offline mode), any session id for the import call:
 tools/eda_pipeline.sh <session> $PWD/Arcuvo-4S_RevA.epro2 $PWD/projects $PWD/fab_4S Arcuvo-4S_RevA
 ```

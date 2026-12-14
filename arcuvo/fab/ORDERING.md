@@ -11,7 +11,7 @@ The NVLink receptacles (GPU0, GPU1, top side) are not assembled; they are fitted
 | Size / qty | 49.33 × 88.73 mm, 5 pcs | |
 | Thickness | 1.2 mm | JLC warns the real thickness of this stackup is 1.138 mm ±10 %. Accept it: the 85 Ω pairs are solved for this stackup |
 | Specify stackup | Yes, **JLC06121H-3313** | |
-| Impedance control | ±10 % | +$33. JLC says its engineers may adjust trace widths, hence the remark below |
+| Impedance control | ±10 % | +$33. JLC asks for its filled impedance template before production: see below. Its engineers may adjust trace widths, hence the remark |
 | Via covering | Epoxy Filled & Capped | free on 6+ layers |
 | Min via hole / diameter | **0.2 mm / (0.3/0.35 mm)** | smallest drill in the design is 0.20 mm. This choice forces 4-wire Kelvin test (+$17) and FR4 TG155 (+$3.5) |
 | Surface finish | OSP | |
@@ -22,6 +22,31 @@ The NVLink receptacles (GPU0, GPU1, top side) are not assembled; they are fitted
 PCB remark (200 characters max):
 
 > Do not add inner NFPs on signal vias. Keep 0.35mm via pads, L2 pad cutouts and L2-L5 oval antipads. 85ohm diff pairs on L1/L6 already sized for JLC06121H-3313: do not change trace widths.
+
+## Impedance control: send the template with the order
+
+Selecting impedance control is not enough: Gerbers carry no net names or impedance targets.
+On the first order JLC put production on hold and asked by e-mail for its
+"Required_impedance_control" template. It is ready in `3S/` and `4S/`:
+
+- `Arcuvo-*_impedance.xlsx`: JLC's template, one row per layer.
+- `Arcuvo-*_impedance_position.jpg`: both outer layers, controlled pairs highlighted.
+
+| Signal layer | Reference | Type | Width | Spacing | Target |
+|---|---|---|---|---|---|
+| L1 (top) | L2 (GND) | Differential pair, non coplanar (coated edge-coupled microstrip) | 0.1782 mm (7.02 mil) | 0.200 mm (7.87 mil) | 85 Ω ±10 % |
+| L6 (bottom) | L5 (GND) | same | same | same | 85 Ω ±10 % |
+
+L1 holds the 16 TX pairs (`NVHS0..3_LANE0..3_TX±`), L6 the 16 RX pairs (`NVHS0..3_LANE0..3_RX±`).
+The clock pairs (REFCLK, 156.25 MHz) are short and need no control.
+Upload both files with the Gerbers (or reply to JLC's e-mail with them) and add:
+
+> These widths were already calculated for JLC06121H-3313. If your calculation gives a different
+> width, please send us your proposed values for approval before changing the design.
+
+Then check the trace widths again in the production files JLC sends for confirmation.
+`tools/impedance_files.py` rebuilds both files from a project and a freshly downloaded template
+(it also checks that both layers carry 16 pairs with the same width and spacing).
 
 ## Assembly options used
 
