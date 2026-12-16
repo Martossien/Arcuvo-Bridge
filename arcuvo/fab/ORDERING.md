@@ -44,7 +44,23 @@ Upload both files with the Gerbers (or reply to JLC's e-mail with them) and add:
 > These widths were already calculated for JLC06121H-3313. If your calculation gives a different
 > width, please send us your proposed values for approval before changing the design.
 
-Then check the trace widths again in the production files JLC sends for confirmation.
+### JLC's answer on the first order (4S)
+
+JLC recalculated the pairs and proposed a small correction, same values on L1 and L6:
+
+| | Design files | JLC proposal | Change |
+|---|---|---|---|
+| Trace width | 7.02 mil (0.1782 mm) | **6.81 mil** (0.1730 mm) | −0.21 mil |
+| Spacing | 7.87 mil (0.200 mm) | **8.08 mil** (0.2052 mm) | +0.21 mil |
+| Center to center | 14.89 mil | 14.89 mil | none |
+
+Stackup, references and the 85 Ω ±10 % target are unchanged. The correction is acceptable: the
+trace centerlines do not move, so lengths and connector alignment stay the same. JLC applies it
+in its own production files; the EasyEDA projects, Gerbers and impedance templates in this
+repository keep the original 7.02 / 7.87 mil. When accepting, ask JLC to change only the 32
+controlled pairs and nothing else (via pads, connector pads, L2 cutouts, antipads).
+
+Then check the trace widths in the production files JLC sends for confirmation.
 `tools/impedance_files.py` rebuilds both files from a project and a freshly downloaded template
 (it also checks that both layers carry 16 pairs with the same width and spacing).
 
