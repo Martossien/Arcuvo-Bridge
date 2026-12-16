@@ -57,6 +57,23 @@ Rough estimate (not simulated): the added microstrip costs about 1 dB (3S) and 2
 at 14 GHz. The original simulation reports 9.3–11 dB COM at 28.125 Gb/s, so GA102 should keep
 a comfortable margin; at 50 Gb/s (A100) the 4S variant would be marginal.
 
+## Known issues (Rev A)
+
+**Wider ground-via spacing at the stretch seams.** In the zig-zag area, the GND stitching vias are
+0.57 mm apart along each column on the original board. Where `tools/stretch_bridge.py` joins the
+added sections, 19 columns have one gap of 0.96 mm:
+
+| Variant | Seams, distance from the GPU0 board edge |
+|---|---|
+| 3S | 35.3 mm |
+| 4S | 35.3 mm and 55.6 mm |
+
+The lane traces are continuous there and DRC passes. The effect is expected to be negligible at
+28.125 Gb/s (14 GHz Nyquist): a simple half-wave estimate puts the resonance of a 0.96 mm gap
+near 75 GHz. This has not been simulated. The first prototype (4S) was ordered with these gaps.
+
+Planned for Rev B: even out the via spacing at the seams.
+
 ## Files
 
 | Path | Content |
@@ -115,3 +132,5 @@ et la sérigraphie changent. Le DRC d'EasyEDA Pro passe sans aucune erreur, comm
 Premier prototype 4S commandé chez JLCPCB en décembre 2026 (5 PCB, 3 assemblés, environ 197 $
 livrés TTC) : options, remplacement de l'oscillateur Y1 et corrections de placement dans
 `fab/ORDERING.md`. **Pas encore testé** : à vos risques.
+Défaut connu : l'espacement des vias de masse passe de 0,57 à 0,96 mm aux jonctions de
+l'allongement (une sur le 3S, deux sur le 4S) ; effet attendu négligeable, correction prévue en Rev B.
