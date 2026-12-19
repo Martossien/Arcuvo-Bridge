@@ -21,7 +21,7 @@ The NVLink receptacles (GPU0, GPU1, top side) are not assembled; they are fitted
 
 PCB remark (200 characters max). Use this wording:
 
-> Inner layers: build exactly as Gerbers. Do not add or remove any pads. Signal vias have no inner pads by design. GND/3V3 vias must stay connected. Keep 0.35mm via pads, L2 cutouts, L2-L5 oval antipads.
+> Inner layers: build exactly as Gerbers. Do not add or remove any pads. Signal vias have no inner pads by design. GND/3V3 vias stay connected. Keep 0.35mm via pads, L2 cutouts, L2-L5 oval antipads.
 
 The first order used another wording, which JLC misread ("remove pads" instead of "do not add
 pads"): its engineers asked whether to remove all inner via pads, including the GND vias in the
