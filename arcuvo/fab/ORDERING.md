@@ -19,9 +19,23 @@ The NVLink receptacles (GPU0, GPU1, top side) are not assembled; they are fitted
 | Confirm production file | Yes | auto-selected with impedance control |
 | Mark on PCB | Remove mark | |
 
-PCB remark (200 characters max):
+PCB remark (200 characters max). Use this wording:
+
+> Inner layers: build exactly as Gerbers. Do not add or remove any pads. Signal vias have no inner pads by design. GND/3V3 vias must stay connected. Keep 0.35mm via pads, L2 cutouts, L2-L5 oval antipads.
+
+The first order used another wording, which JLC misread ("remove pads" instead of "do not add
+pads"): its engineers asked whether to remove all inner via pads, including the GND vias in the
+copper pours. That would have cut the 4,274 GND vias from the inner planes. The answer was: no pad
+added, no pad removed. Only the 72 signal vias (`NVHS*`, `REFCLK*`) have no pads on L2–L5, and
+the Gerbers already show this. The width note left the remark for space: the impedance template
+and the e-mail below cover it. In JLC's production files, check that the GND vias still connect
+to the inner planes.
+
+<details><summary>Remark used on the first order (do not reuse)</summary>
 
 > Do not add inner NFPs on signal vias. Keep 0.35mm via pads, L2 pad cutouts and L2-L5 oval antipads. 85ohm diff pairs on L1/L6 already sized for JLC06121H-3313: do not change trace widths.
+
+</details>
 
 ## Impedance control: send the template with the order
 
