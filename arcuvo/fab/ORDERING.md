@@ -78,6 +78,21 @@ Then check the trace widths in the production files JLC sends for confirmation.
 `tools/impedance_files.py` rebuilds both files from a project and a freshly downloaded template
 (it also checks that both layers carry 16 pairs with the same width and spacing).
 
+## Panel: choose routed gap, not V-cut
+
+The GND stitching vias along the left and right board edges sit 0.31 mm from the edge (as on the
+original 2-slot board). When JLC adds the assembly edge rails, a V-cut would trim these via pads
+and the edge copper. On the first order JLC asked which to use:
+
+- Option A: V-cut, via pads and copper partly trimmed.
+- **Option B (chosen): 2.0 mm routed gap on the left and right, rails attached by breakaway tabs**,
+  board size unchanged.
+
+Ask for option B up front (or answer it when asked), and state that the outline (49.33 × 88.73 mm
+for 4S, 49.33 × 68.41 mm for 3S) and all copper stay as in the Gerbers. On the boards, file off
+the tab stubs lightly without reaching the edge copper, then clean off the dust before fitting
+the receptacles.
+
 ## Assembly options used
 
 | Option | Value | Note |
