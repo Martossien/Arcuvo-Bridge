@@ -93,6 +93,41 @@ for 4S, 49.33 × 68.41 mm for 3S) and all copper stay as in the Gerbers. On the 
 the tab stubs lightly without reaching the edge copper, then clean off the dust before fitting
 the receptacles.
 
+## Standard compensation and data optimization: accept, with conditions
+
+On the first order JLC's engineers asked to apply their "standard compensation and data
+optimization", showing:
+
+- copper pulled back on L2 around the corner locating holes and the plated hook slots;
+- GND via pads on the outer layers flagged because the annular ring is under 0.130 mm.
+
+Both are expected. Trimming copper around mechanical holes has no electrical effect. The ring is
+small by design: (0.35 − 0.20) / 2 = 0.075 mm, which the 0.20/0.35 mm via option with epoxy
+fill and capping allows. Accept, but state the limits. The reply used:
+
+> Yes, you may proceed with standard compensation and data optimization, with these conditions:
+> 1. Via pads: keep them at 0.35 mm (0.20 mm drill, epoxy filled and capped, as ordered). Do not
+>    enlarge them, especially the signal vias inside the connector pads. A small annular ring is
+>    expected for this via option.
+> 2. Keep the L2 cutouts under the connector pads and the L2-L5 oval antipads at their original
+>    size. Do not reduce them.
+> 3. GND and 3V3 vias must stay connected to the inner planes. Signal vias keep no inner pads,
+>    as agreed.
+> 4. Impedance pairs: use the widths you proposed (6.81 / 8.08 mil).
+> 5. Trimming copper around the mounting holes and plated slots is fine.
+>
+> Please send us the final production files for confirmation before manufacturing.
+
+The critical point is the 72 signal vias inside the connector pads: a larger pad there changes
+the impedance at the launch. When the production files come back, check these points against
+the Gerbers before approving:
+
+- via pads still 0.35 mm, and the 72 signal vias still without inner pads;
+- the L2 cutouts (0.88 × 1.20 mm) and the L2–L5 oval antipads (1.22 × 0.62 mm) unchanged;
+- GND and 3V3 vias still connected to the planes;
+- NVHS trace widths near 6.81 mil, plus etch compensation;
+- the outline, the drills, and the routed-gap panel with tabs.
+
 ## Assembly options used
 
 | Option | Value | Note |
